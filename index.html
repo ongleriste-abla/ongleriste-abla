@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ongleriste Abla | Beauté, Élégance, Luxe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
+ line-height:1.7;
+}
+header{
+ position:sticky;top:0;z-index:10;
+ background:#090909;
+ border-bottom:1px solid #c6a15b;
+ padding:18px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;
+}
+.logo{color:#d9b66b;font-size:25px;font-family:Georgia,serif}
+nav a{color:white;text-decoration:none;margin:0 10px}
+button,.btn{
+ background:#c6a15b;color:#111;
+ padding:12px 22px;border:0;
+ border-radius:25px;cursor:pointer;
+ text-decoration:none;font-weight:bold;
+}
+#lang{background:#d9b66b;border-radius:20px;padding:8px 14px}
+.hero{
+ min-height:85vh;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;padding:50px 20px;
+ background:
+ linear-gradient(#0009,#000b),
+ url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=80')
+ center/cover;
+}
+.slogan{
+ color:#e4c47c;font-size:20px;
+ letter-spacing:5px;margin-bottom:25px;
+}
+.hero h1{
+ font-family:Georgia,serif;
+ font-size:clamp(35px,6vw,65px);
+ margin-bottom:20px;
+}
+.hero p{font-size:20px;max-width:650px;margin-bottom:30px}
+section{padding:75px 7%;text-align:center}
+h2{
+ font-family:Georgia,serif;
+ color:#d9b66b;font-size:35px;margin-bottom:35px;
+}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:25px;
+}
+.card{
+ background:#171717;border:1px solid #b99450;
+ border-radius:15px;padding:25px;
+}
+.card h3{color:#e7c77f;margin-bottom:10px}
+.gallery{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;
+}
+.gallery img{
+ width:100%;height:270px;object-fit:cover;
+ border-radius:12px;border:1px solid #c6a15b;
+}
+form{
+ max-width:550px;margin:auto;
+ display:flex;flex-direction:column;gap:15px;
+}
+input,select,textarea{
+ padding:14px;border-radius:8px;
+ border:1px solid #c6a15b;
+ background:#171717;color:white;font-size:16px;
+}
+footer{
+ padding:40px 20px;text-align:center;
+ background:#151515;border-top:1px solid #c6a15b;
+}
+footer a{color:#e3c478;margin:10px}
+.gold{color:#d9b66b}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Ongleriste Abla</div>
+<nav>
+<a href="#services" data-fr="Services" data-ar="الخدمات">Services</a>
+<a href="#gallery" data-fr="Galerie" data-ar="معرض الصور">Galerie</a>
+<a href="#booking" data-fr="Réservation" data-ar="الحجز">Réservation</a>
+<a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
+</nav>
+<button id="lang" onclick="toggleLang()">AR / FR</button>
+</header>
+<div class="hero">
+<div class="slogan">BEAUTÉ . ÉLÉGANCE . LUXE</div>
+<h1 data-fr="Votre beauté commence au bout de vos doigts."
+data-ar="جمالك يبدأ من أطراف أصابعك.">
+Votre beauté commence au bout de vos doigts.
+</h1>
+<p data-fr="Découvrez l’univers du luxe et de l’élégance chez Ongleriste Abla."
+data-ar="اكتشفي عالم الفخامة والأناقة مع Ongleriste Abla.">
+Découvrez l’univers du luxe et de l’élégance chez Ongleriste Abla.
+</p>
+<a href="#booking" class="btn" data-fr="Prendre rendez-vous" data-ar="احجزي موعدك">Prendre rendez-vous</a>
+</div>
+<section id="services">
+<h2 data-fr="Nos Services" data-ar="خدماتنا">Nos Services</h2>
+<div class="cards">
+<div class="card">
+<h3 data-fr="Manucure" data-ar="العناية بالأظافر">Manucure</h3>
+<p data-fr="Beauté et soin des mains."
+data-ar="جمال وعناية فائقة باليدين.">Beauté et soin des mains.</p>
+</div>
+<div class="card">
+<h3 data-fr="Pose Gel" data-ar="تركيب الجل">Pose Gel</h3>
+<p data-fr="Des ongles élégants et raffinés."
+data-ar="أظافر أنيقة وفاخرة.">Des ongles élégants et raffinés.</p>
+</div>
+<div class="card">
+<h3 data-fr="Nail Art" data-ar="فن تزيين الأظافر">Nail Art</h3>
+<p data-fr="Des créations uniques pour vous."
+data-ar="تصاميم مميزة وخاصة بك.">Des créations uniques pour vous.</p>
+</div>
+<div class="card">
+<h3 data-fr="Beauté & Élégance" data-ar="الجمال والأناقة">Beauté & Élégance</h3>
+<p data-fr="Un moment de beauté et de détente."
+data-ar="لحظة جمال واسترخاء.">Un moment de beauté et de détente.</p>
+</div>
+</div>
+</section>
+<section id="gallery">
+<h2 data-fr="Notre Galerie" data-ar="معرض أعمالنا">Notre Galerie</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Nail art">
+<img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=600&q=80" alt="Beauté des ongles">
+<img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80" alt="Manucure">
+</div>
+</section>
+<section id="booking">
+<h2 data-fr="Réservez votre rendez-vous" data-ar="احجزي موعدك">Réservez votre rendez-vous</h2>
+<p data-fr="Remplissez le formulaire et envoyez votre demande sur WhatsApp."
+data-ar="املئي الاستمارة وأرسلي طلب الحجز عبر واتساب.">
+Remplissez le formulaire et envoyez votre demande sur WhatsApp.
+</p>
+<br>
+<form onsubmit="bookWhatsApp(event)">
+<input id="name" required placeholder="Nom et prénom">
+<input id="phone" required placeholder="Téléphone">
+<select id="service" required>
+<option value="">Choisir un service</option>
+<option>Manucure</option>
+<option>Pose Gel</option>
+<option>Nail Art</option>
+<option>Beauté & Élégance</option>
+</select>
+<input id="date" type="date" required>
+<input id="time" type="time" required>
+<textarea id="notes" placeholder="Notes supplémentaires"></textarea>
+<button type="submit" data-fr="Envoyer sur WhatsApp" data-ar="إرسال عبر واتساب">Envoyer sur WhatsApp</button>
+</form>
+</section>
+<section id="contact">
+<h2 data-fr="Contact & Réseaux" data-ar="التواصل ومواقعنا">Contact & Réseaux</h2>
+<p>Ongleriste Abla</p>
+<p>📞 0674891970</p>
+<p class="gold" data-fr="Adresse : À venir" data-ar="العنوان: قريبًا">Adresse : À venir</p>
+<br>
+<a class="btn" href="https://www.facebook.com/share/1JFAg1qA2S/?mibextid=wwXIfr" target="_blank">Facebook</a>
+<a class="btn" href="https://www.tiktok.com/@blr_dn15" target="_blank">TikTok</a>
+</section>
+<footer>
+<p class="gold">Ongleriste Abla</p>
+<p data-fr="Beauté . Élégance . Luxe" data-ar="الجمال . الأناقة . الفخامة">Beauté . Élégance . Luxe</p>
+<p>© 2026 Ongleriste Abla</p>
+</footer>
+<script>
+let arabic=false;
+function toggleLang(){
+ arabic=!arabic;
+ document.documentElement.lang=arabic?'ar':'fr';
+ document.documentElement.dir=arabic?'rtl':'ltr';
+ document.querySelectorAll('[data-fr]').forEach(el=>{
+ el.textContent=arabic?el.dataset.ar:el.dataset.fr;
+ });
+ document.getElementById('lang').textContent='AR / FR';
+ document.getElementById('name').placeholder=arabic?'الاسم الكامل':'Nom et prénom';
+ document.getElementById('phone').placeholder=arabic?'رقم الهاتف':'Téléphone';
+ document.getElementById('notes').placeholder=arabic?'ملاحظات إضافية':'Notes supplémentaires';
+}
+function bookWhatsApp(e){
+ e.preventDefault();
+ let message=
+ "Nouvelle demande de rendez-vous Ongleriste Abla\n"+
+ "Nom: "+document.getElementById('name').value+"\n"+
+ "Téléphone: "+document.getElementById('phone').value+"\n"+
+ "Service: "+document.getElementById('service').value+"\n"+
+ "Date: "+document.getElementById('date').value+"\n"+
+ "Heure: "+document.getElementById('time').value+"\n"+
+ "Notes: "+document.getElementById('notes').value;
+ window.open("https://wa.me/213674891970?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+</body>
+</html>
