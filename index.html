@@ -3,210 +3,592 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ongleriste Abla | Beauté, Élégance, Luxe</title>
+
+<title>Ongleriste Abla | Luxury Beauty</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#090909;
- color:white;
- font-family:Arial,sans-serif;
- line-height:1.7;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --black: #080808;
+    --dark: #111111;
+    --gold: #c9a45c;
+    --pink: #e8b8d0;
+    --white: #ffffff;
+    --gray: #aaaaaa;
 }
-header{
- position:sticky;top:0;z-index:10;
- background:#090909;
- border-bottom:1px solid #c6a15b;
- padding:18px 6%;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
-.logo{color:#d9b66b;font-size:25px;font-family:Georgia,serif}
-nav a{color:white;text-decoration:none;margin:0 10px}
-button,.btn{
- background:#c6a15b;color:#111;
- padding:12px 22px;border:0;
- border-radius:25px;cursor:pointer;
- text-decoration:none;font-weight:bold;
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
 }
-#lang{background:#d9b66b;border-radius:20px;padding:8px 14px}
-.hero{
- min-height:85vh;
- display:flex;flex-direction:column;
- justify-content:center;align-items:center;
- text-align:center;padding:50px 20px;
- background:
- linear-gradient(#0009,#000b),
- url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=80')
- center/cover;
+
+a {
+    text-decoration: none;
+    color: inherit;
 }
-.slogan{
- color:#e4c47c;font-size:20px;
- letter-spacing:5px;margin-bottom:25px;
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,8,8,.95);
+    border-bottom: 1px solid rgba(201,164,92,.25);
+    backdrop-filter: blur(15px);
 }
-.hero h1{
- font-family:Georgia,serif;
- font-size:clamp(35px,6vw,65px);
- margin-bottom:20px;
+
+.logo {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    letter-spacing: 2px;
 }
-.hero p{font-size:20px;max-width:650px;margin-bottom:30px}
-section{padding:75px 7%;text-align:center}
-h2{
- font-family:Georgia,serif;
- color:#d9b66b;font-size:35px;margin-bottom:35px;
+
+nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
 }
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:25px;
+
+nav a {
+    font-size: 13px;
+    color: #ddd;
+    transition: .3s;
 }
-.card{
- background:#171717;border:1px solid #b99450;
- border-radius:15px;padding:25px;
+
+nav a:hover {
+    color: var(--gold);
 }
-.card h3{color:#e7c77f;margin-bottom:10px}
-.gallery{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:15px;
+
+.lang-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 8px 15px;
+    cursor: pointer;
 }
-.gallery img{
- width:100%;height:270px;object-fit:cover;
- border-radius:12px;border:1px solid #c6a15b;
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 8% 80px;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.25)),
+        url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1800&q=90');
+    background-size: cover;
+    background-position: center;
 }
-form{
- max-width:550px;margin:auto;
- display:flex;flex-direction:column;gap:15px;
+
+.hero-content {
+    max-width: 700px;
+    animation: fadeIn 1.5s ease;
 }
-input,select,textarea{
- padding:14px;border-radius:8px;
- border:1px solid #c6a15b;
- background:#171717;color:white;font-size:16px;
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
 }
-footer{
- padding:40px 20px;text-align:center;
- background:#151515;border-top:1px solid #c6a15b;
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 78px);
+    line-height: 1.2;
+    margin-bottom: 25px;
 }
-footer a{color:#e3c478;margin:10px}
-.gold{color:#d9b66b}
+
+.hero h1 span {
+    color: var(--pink);
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 16px;
+    max-width: 500px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.gold-btn {
+    display: inline-block;
+    padding: 16px 35px;
+    background: linear-gradient(135deg, #d9b66c, #b48b43);
+    color: #080808;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gold-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(201,164,92,.3);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading small {
+    color: var(--pink);
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 45px;
+    margin-top: 15px;
+}
+
+.section-heading p {
+    color: var(--gray);
+    margin-top: 15px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: linear-gradient(145deg, #171717, #0d0d0d);
+    border: 1px solid rgba(201,164,92,.25);
+    padding: 40px 25px;
+    text-align: center;
+    transition: .4s;
+}
+
+.service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-8px);
+}
+
+.service-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--pink);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.price {
+    color: var(--gold);
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.gallery {
+    background: #101010;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    height: 350px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(201,164,92,.2);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item div {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 25px;
+    background: linear-gradient(transparent, rgba(0,0,0,.9));
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.booking {
+    background:
+        linear-gradient(rgba(0,0,0,.9), rgba(0,0,0,.95)),
+        url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+}
+
+.booking-container {
+    max-width: 750px;
+    margin: auto;
+    background: #111;
+    border: 1px solid rgba(201,164,92,.35);
+    padding: 45px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    padding: 16px;
+    background: #080808;
+    color: white;
+    border: 1px solid #333;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    border-color: var(--gold);
+}
+
+form textarea {
+    grid-column: 1 / -1;
+    height: 120px;
+    resize: vertical;
+}
+
+form button {
+    grid-column: 1 / -1;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.contact-item {
+    padding: 25px 35px;
+    border: 1px solid rgba(201,164,92,.3);
+    color: var(--pink);
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #050505;
+    border-top: 1px solid rgba(201,164,92,.2);
+    color: var(--gray);
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    z-index: 999;
+    box-shadow: 0 5px 20px rgba(0,0,0,.5);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 800px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    section {
+        padding: 70px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 35px;
+    }
+
+    .booking-container {
+        padding: 25px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    form textarea,
+    form button {
+        grid-column: auto;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">Ongleriste Abla</div>
-<nav>
-<a href="#services" data-fr="Services" data-ar="الخدمات">Services</a>
-<a href="#gallery" data-fr="Galerie" data-ar="معرض الصور">Galerie</a>
-<a href="#booking" data-fr="Réservation" data-ar="الحجز">Réservation</a>
-<a href="#contact" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
-</nav>
-<button id="lang" onclick="toggleLang()">AR / FR</button>
+    <div class="logo">ONGLERISTE ABLA</div>
+
+    <nav>
+        <a href="#home" data-ar="الرئيسية" data-fr="Accueil">Accueil</a>
+        <a href="#services" data-ar="الخدمات" data-fr="Services">Services</a>
+        <a href="#gallery" data-ar="معرض الأعمال" data-fr="Galerie">Galerie</a>
+        <a href="#booking" data-ar="الحجز" data-fr="Réservation">Réservation</a>
+        <a href="#contact" data-ar="اتصل بنا" data-fr="Contact">Contact</a>
+        <button class="lang-btn" onclick="changeLanguage()">AR / FR</button>
+    </nav>
 </header>
-<div class="hero">
-<div class="slogan">BEAUTÉ . ÉLÉGANCE . LUXE</div>
-<h1 data-fr="Votre beauté commence au bout de vos doigts."
-data-ar="جمالك يبدأ من أطراف أصابعك.">
-Votre beauté commence au bout de vos doigts.
-</h1>
-<p data-fr="Découvrez l’univers du luxe et de l’élégance chez Ongleriste Abla."
-data-ar="اكتشفي عالم الفخامة والأناقة مع Ongleriste Abla.">
-Découvrez l’univers du luxe et de l’élégance chez Ongleriste Abla.
-</p>
-<a href="#booking" class="btn" data-fr="Prendre rendez-vous" data-ar="احجزي موعدك">Prendre rendez-vous</a>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="small-title" data-ar="الجمال • الأناقة • الفخامة" data-fr="BEAUTÉ • ÉLÉGANCE • LUXE">
+            BEAUTÉ • ÉLÉGANCE • LUXE
+        </div>
+
+        <h1 data-ar="جمالك يبدأ من <span>أطراف أصابعك</span>" data-fr="Votre beauté commence au bout de <span>vos doigts</span>">
+            Votre beauté commence au bout de <span>vos doigts</span>
+        </h1>
+
+        <p data-ar="اكتشفي عالم الأناقة والفخامة في صالون Ongleriste Abla. نمنح أظافرك لمسة جمال استثنائية." data-fr="Découvrez l'univers du luxe et de l'élégance chez Ongleriste Abla. Offrez à vos ongles une beauté exceptionnelle.">
+            Découvrez l'univers du luxe et de l'élégance chez Ongleriste Abla.
+        </p>
+
+        <a href="#booking" class="gold-btn" data-ar="احجزي موعدك الآن" data-fr="Réserver maintenant">
+            Réserver maintenant
+        </a>
+    </div>
 </div>
+
 <section id="services">
-<h2 data-fr="Nos Services" data-ar="خدماتنا">Nos Services</h2>
-<div class="cards">
-<div class="card">
-<h3 data-fr="Manucure" data-ar="العناية بالأظافر">Manucure</h3>
-<p data-fr="Beauté et soin des mains."
-data-ar="جمال وعناية فائقة باليدين.">Beauté et soin des mains.</p>
-</div>
-<div class="card">
-<h3 data-fr="Pose Gel" data-ar="تركيب الجل">Pose Gel</h3>
-<p data-fr="Des ongles élégants et raffinés."
-data-ar="أظافر أنيقة وفاخرة.">Des ongles élégants et raffinés.</p>
-</div>
-<div class="card">
-<h3 data-fr="Nail Art" data-ar="فن تزيين الأظافر">Nail Art</h3>
-<p data-fr="Des créations uniques pour vous."
-data-ar="تصاميم مميزة وخاصة بك.">Des créations uniques pour vous.</p>
-</div>
-<div class="card">
-<h3 data-fr="Beauté & Élégance" data-ar="الجمال والأناقة">Beauté & Élégance</h3>
-<p data-fr="Un moment de beauté et de détente."
-data-ar="لحظة جمال واسترخاء.">Un moment de beauté et de détente.</p>
-</div>
-</div>
+    <div class="section-heading">
+        <small data-ar="خدماتنا" data-fr="NOS SERVICES">NOS SERVICES</small>
+        <h2 data-ar="لمسة جمال خاصة بك" data-fr="Une beauté unique">Une beauté unique</h2>
+        <p data-ar="خدمات راقية تمنح أظافرك جمالًا وأناقة." data-fr="Des prestations raffinées pour sublimer vos ongles.">
+            Des prestations raffinées pour sublimer vos ongles.
+        </p>
+    </div>
+
+    <div class="services">
+        <div class="service-card">
+            <div class="service-icon">💅</div>
+            <h3>Manucure</h3>
+            <p data-ar="العناية بالأظافر ولمسة أنيقة وجميلة." data-fr="Soin des ongles et finition élégante.">Soin des ongles et finition élégante.</p>
+            <div class="price">À partir de 1500 DA</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">✨</div>
+            <h3>Pose Gel</h3>
+            <p data-ar="أظافر أنيقة بتصميم فاخر ومميز." data-fr="Des ongles élégants avec une finition luxueuse.">Des ongles élégants avec une finition luxueuse.</p>
+            <div class="price">À partir de 2500 DA</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🌸</div>
+            <h3>Nail Art</h3>
+            <p data-ar="تصاميم فنية وإبداعية تناسب ذوقك." data-fr="Des créations artistiques selon vos envies.">Des créations artistiques selon vos envies.</p>
+            <div class="price">À partir de 1000 DA</div>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👑</div>
+            <h3>Extension</h3>
+            <p data-ar="طول وأناقة وجمال بأفضل التصاميم." data-fr="Longueur, élégance et beauté avec de magnifiques designs.">Longueur, élégance et beauté avec de magnifiques designs.</p>
+            <div class="price">À partir de 3500 DA</div>
+        </div>
+    </div>
 </section>
-<section id="gallery">
-<h2 data-fr="Notre Galerie" data-ar="معرض أعمالنا">Notre Galerie</h2>
-<div class="gallery">
-<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Nail art">
-<img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=600&q=80" alt="Beauté des ongles">
-<img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=600&q=80" alt="Manucure">
-</div>
+
+<section class="gallery" id="gallery">
+    <div class="section-heading">
+        <small data-ar="معرض الأعمال" data-fr="NOTRE GALERIE">NOTRE GALERIE</small>
+        <h2 data-ar="إبداعاتنا" data-fr="Nos créations">Nos créations</h2>
+        <p data-ar="اكتشفي بعض التصاميم والأعمال الجميلة." data-fr="Découvrez nos inspirations et créations.">Découvrez nos inspirations et créations.</p>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=90" alt="Nail art">
+            <div>Élégance Rose</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=90" alt="Nail beauty">
+            <div>Style Chic</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=90" alt="Luxury nails">
+            <div>Beauté & Luxe</div>
+        </div>
+    </div>
 </section>
-<section id="booking">
-<h2 data-fr="Réservez votre rendez-vous" data-ar="احجزي موعدك">Réservez votre rendez-vous</h2>
-<p data-fr="Remplissez le formulaire et envoyez votre demande sur WhatsApp."
-data-ar="املئي الاستمارة وأرسلي طلب الحجز عبر واتساب.">
-Remplissez le formulaire et envoyez votre demande sur WhatsApp.
-</p>
-<br>
-<form onsubmit="bookWhatsApp(event)">
-<input id="name" required placeholder="Nom et prénom">
-<input id="phone" required placeholder="Téléphone">
-<select id="service" required>
-<option value="">Choisir un service</option>
-<option>Manucure</option>
-<option>Pose Gel</option>
-<option>Nail Art</option>
-<option>Beauté & Élégance</option>
-</select>
-<input id="date" type="date" required>
-<input id="time" type="time" required>
-<textarea id="notes" placeholder="Notes supplémentaires"></textarea>
-<button type="submit" data-fr="Envoyer sur WhatsApp" data-ar="إرسال عبر واتساب">Envoyer sur WhatsApp</button>
-</form>
+
+<section class="booking" id="booking">
+    <div class="section-heading">
+        <small data-ar="الحجز الإلكتروني" data-fr="RÉSERVATION">RÉSERVATION</small>
+        <h2 data-ar="احجزي لحظتك الخاصة" data-fr="Réservez votre moment beauté">Réservez votre moment beauté</h2>
+        <p data-ar="املئي المعلومات وسنستقبل طلب حجزك عبر واتساب." data-fr="Remplissez le formulaire pour envoyer votre demande sur WhatsApp.">
+            Remplissez le formulaire pour envoyer votre demande sur WhatsApp.
+        </p>
+    </div>
+
+    <div class="booking-container">
+        <form onsubmit="sendBooking(event)">
+            <input id="name" type="text" placeholder="Votre nom" required>
+            <input id="phone" type="tel" placeholder="Votre téléphone" required>
+
+            <select id="service" required>
+                <option value="">Choisir un service</option>
+                <option>Manucure</option>
+                <option>Pose Gel</option>
+                <option>Nail Art</option>
+                <option>Extension</option>
+            </select>
+
+            <input id="date" type="date" required>
+            <input id="time" type="time" required>
+
+            <textarea id="notes" placeholder="Notes ou demandes spéciales"></textarea>
+
+            <button type="submit" class="gold-btn" data-ar="إرسال طلب الحجز عبر واتساب" data-fr="Envoyer la réservation sur WhatsApp">
+                Envoyer la réservation sur WhatsApp
+            </button>
+        </form>
+    </div>
 </section>
-<section id="contact">
-<h2 data-fr="Contact & Réseaux" data-ar="التواصل ومواقعنا">Contact & Réseaux</h2>
-<p>Ongleriste Abla</p>
-<p>📞 0674891970</p>
-<p class="gold" data-fr="Adresse : À venir" data-ar="العنوان: قريبًا">Adresse : À venir</p>
-<br>
-<a class="btn" href="https://www.facebook.com/share/1JFAg1qA2S/?mibextid=wwXIfr" target="_blank">Facebook</a>
-<a class="btn" href="https://www.tiktok.com/@blr_dn15" target="_blank">TikTok</a>
+
+<section class="contact" id="contact">
+    <div class="section-heading">
+        <small data-ar="تواصلي معنا" data-fr="CONTACT">CONTACT</small>
+        <h2 data-ar="نحن هنا من أجلك" data-fr="Nous sommes à votre écoute">Nous sommes à votre écoute</h2>
+    </div>
+
+    <div class="contact-info">
+        <div class="contact-item">📞 0674891970</div>
+        <div class="contact-item">📍 Adresse : À venir</div>
+        <a class="contact-item" href="https://www.tiktok.com/@blr_dn15" target="_blank">TikTok</a>
+        <a class="contact-item" href="https://www.facebook.com/share/1JFAg1qA2S/?mibextid=wwXIfr" target="_blank">Facebook</a>
+    </div>
 </section>
+
 <footer>
-<p class="gold">Ongleriste Abla</p>
-<p data-fr="Beauté . Élégance . Luxe" data-ar="الجمال . الأناقة . الفخامة">Beauté . Élégance . Luxe</p>
-<p>© 2026 Ongleriste Abla</p>
+    © 2026 <span>Ongleriste Abla</span> — Beauté & Élégance
 </footer>
+
+<a class="whatsapp" href="https://wa.me/213674891970" target="_blank" title="WhatsApp">✆</a>
+
 <script>
-let arabic=false;
-function toggleLang(){
- arabic=!arabic;
- document.documentElement.lang=arabic?'ar':'fr';
- document.documentElement.dir=arabic?'rtl':'ltr';
- document.querySelectorAll('[data-fr]').forEach(el=>{
- el.textContent=arabic?el.dataset.ar:el.dataset.fr;
- });
- document.getElementById('lang').textContent='AR / FR';
- document.getElementById('name').placeholder=arabic?'الاسم الكامل':'Nom et prénom';
- document.getElementById('phone').placeholder=arabic?'رقم الهاتف':'Téléphone';
- document.getElementById('notes').placeholder=arabic?'ملاحظات إضافية':'Notes supplémentaires';
+let french = true;
+
+function changeLanguage() {
+    french = !french;
+
+    document.querySelectorAll('[data-ar]').forEach(element => {
+        element.innerHTML = french ? element.dataset.fr : element.dataset.ar;
+    });
+
+    document.documentElement.lang = french ? 'fr' : 'ar';
+    document.documentElement.dir = french ? 'ltr' : 'rtl';
 }
-function bookWhatsApp(e){
- e.preventDefault();
- let message=
- "Nouvelle demande de rendez-vous Ongleriste Abla\n"+
- "Nom: "+document.getElementById('name').value+"\n"+
- "Téléphone: "+document.getElementById('phone').value+"\n"+
- "Service: "+document.getElementById('service').value+"\n"+
- "Date: "+document.getElementById('date').value+"\n"+
- "Heure: "+document.getElementById('time').value+"\n"+
- "Notes: "+document.getElementById('notes').value;
- window.open("https://wa.me/213674891970?text="+encodeURIComponent(message),"_blank");
+
+function sendBooking(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const service = document.getElementById('service').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const notes = document.getElementById('notes').value;
+
+    const message =
+        `Bonjour Ongleriste Abla 🌸\n\n` +
+        `Nom : ${name}\n` +
+        `Téléphone : ${phone}\n` +
+        `Service : ${service}\n` +
+        `Date : ${date}\n` +
+        `Heure : ${time}\n` +
+        `Notes : ${notes}`;
+
+    const whatsapp = "https://wa.me/213674891970?text=" + encodeURIComponent(message);
+
+    window.open(whatsapp, "_blank");
 }
 </script>
+
 </body>
 </html>
